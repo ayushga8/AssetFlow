@@ -39,6 +39,7 @@ public class OrgController {
     }
 
     @GetMapping("/departments")
+    @PreAuthorize("hasAnyRole('ADMIN','ASSET_MANAGER','DEPARTMENT_HEAD')")
     public ResponseEntity<?> listDepts() { return ResponseEntity.ok(deptRepo.findAll()); }
 
     @GetMapping("/departments/{id}")
@@ -87,6 +88,7 @@ public class OrgController {
     // ── Employees ──
 
     @GetMapping("/employees")
+    @PreAuthorize("hasAnyRole('ADMIN','ASSET_MANAGER','DEPARTMENT_HEAD')")
     public ResponseEntity<?> listEmployees() { return ResponseEntity.ok(empRepo.findAll()); }
 
     @GetMapping("/employees/{id}")

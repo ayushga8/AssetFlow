@@ -10,7 +10,7 @@ const NAV = [
   { to: '/assets', icon: HiOutlineCube, label: 'Assets' },
   { to: '/allocations', icon: HiOutlineSwitchHorizontal, label: 'Allocations' },
   { to: '/maintenance', icon: HiOutlineCog, label: 'Maintenance' },
-  { to: '/organization', icon: HiOutlineOfficeBuilding, label: 'Organization' },
+  { to: '/organization', icon: HiOutlineOfficeBuilding, label: 'Organization', roles: ['ADMIN', 'ASSET_MANAGER', 'DEPARTMENT_HEAD'] },
   { to: '/bookings', icon: HiOutlineCalendar, label: 'Bookings' },
   { to: '/notifications', icon: HiOutlineBell, label: 'Notifications' },
 ];
@@ -36,7 +36,7 @@ export default function Layout() {
           <span className="brand-text">AssetFlow</span>
         </div>
         <nav className="sidebar-nav">
-          {NAV.map(n => (
+          {NAV.filter(n => !n.roles || n.roles.includes(user?.role)).map(n => (
             <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
               <n.icon size={20} />
               <span>{n.label}</span>
