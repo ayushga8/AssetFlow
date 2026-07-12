@@ -11,12 +11,12 @@ import java.time.LocalTime;
 @Entity @Table(name = "bookings")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Booking extends BaseEntity {
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "asset_id", nullable = false)
     @JsonIgnoreProperties({"currentAssignee"})
     private Asset asset;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "booked_by_id", nullable = false)
     @JsonIgnoreProperties({"department", "password"})
     private Employee bookedBy;

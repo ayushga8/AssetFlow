@@ -16,10 +16,15 @@ export function AuthProvider({ children }) {
       api.get('/auth/me').then(r => {
         setUser(r.data);
         localStorage.setItem('user', JSON.stringify(r.data));
-      }).catch(() => {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        setUser(null);
+      }).catch(err => {
+        // Only clear session on 401 (bad/expired token)
+        // On network errors (backend down), keep the cached user
+        if (err.response?.status === 401) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+          setUser(null);
+        }
+        // else: keep cached user from localStorage
       }).finally(() => setLoading(false));
     } else {
       setLoading(false);

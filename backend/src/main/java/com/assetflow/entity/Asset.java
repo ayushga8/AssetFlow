@@ -23,7 +23,7 @@ public class Asset extends BaseEntity {
 
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "category_id", nullable = false)
     @JsonIgnoreProperties({"assets"})
     private AssetCategory category;
@@ -42,7 +42,7 @@ public class Asset extends BaseEntity {
     @Column(nullable = false)
     private AssetStatus status = AssetStatus.AVAILABLE;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "assignee_id")
     @JsonIgnoreProperties({"department", "password"})
     private Employee currentAssignee;

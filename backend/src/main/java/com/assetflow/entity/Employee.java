@@ -22,7 +22,7 @@ public class Employee extends BaseEntity {
     @JsonIgnore
     private String password;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "department_id")
     @JsonIgnoreProperties({"children", "parent", "head", "employees"})
     private Department department;

@@ -15,12 +15,12 @@ public class Department extends BaseEntity {
 
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "parent_id")
     @JsonIgnoreProperties({"children", "parent", "head"})
     private Department parent;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "head_id")
     @JsonIgnoreProperties({"department", "password"})
     private Employee head;
@@ -29,6 +29,6 @@ public class Department extends BaseEntity {
 
     @OneToMany(mappedBy = "parent", fetch = FetchType.LAZY)
     @Builder.Default
-    @JsonIgnoreProperties({"parent", "children", "head"})
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private List<Department> children = new ArrayList<>();
 }

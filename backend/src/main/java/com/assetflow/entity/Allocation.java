@@ -10,17 +10,17 @@ import java.time.LocalDate;
 @Entity @Table(name = "allocations")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Allocation extends BaseEntity {
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "asset_id", nullable = false)
     @JsonIgnoreProperties({"currentAssignee"})
     private Asset asset;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "employee_id", nullable = false)
     @JsonIgnoreProperties({"department", "password"})
     private Employee employee;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "allocated_by_id")
     @JsonIgnoreProperties({"department", "password"})
     private Employee allocatedBy;

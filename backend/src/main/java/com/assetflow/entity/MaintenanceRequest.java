@@ -11,12 +11,12 @@ import java.time.LocalDate;
 @Entity @Table(name = "maintenance_requests")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class MaintenanceRequest extends BaseEntity {
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "asset_id", nullable = false)
     @JsonIgnoreProperties({"currentAssignee"})
     private Asset asset;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "reported_by_id", nullable = false)
     @JsonIgnoreProperties({"department", "password"})
     private Employee reportedBy;
@@ -26,14 +26,14 @@ public class MaintenanceRequest extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private MaintenanceStatus status = MaintenanceStatus.PENDING;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "approved_by_id")
     @JsonIgnoreProperties({"department", "password"})
     private Employee approvedBy;
 
     private String rejectionReason;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "technician_id")
     @JsonIgnoreProperties({"department", "password"})
     private Employee technician;

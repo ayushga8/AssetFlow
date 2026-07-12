@@ -8,22 +8,22 @@ import lombok.*;
 @Entity @Table(name = "transfer_requests")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class TransferRequest extends BaseEntity {
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "asset_id", nullable = false)
     @JsonIgnoreProperties({"currentAssignee"})
     private Asset asset;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "from_employee_id", nullable = false)
     @JsonIgnoreProperties({"department", "password"})
     private Employee fromEmployee;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "to_employee_id", nullable = false)
     @JsonIgnoreProperties({"department", "password"})
     private Employee toEmployee;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "requested_by_id", nullable = false)
     @JsonIgnoreProperties({"department", "password"})
     private Employee requestedBy;
@@ -34,7 +34,7 @@ public class TransferRequest extends BaseEntity {
     private String reason;
     private String rejectionReason;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "approved_by_id")
     @JsonIgnoreProperties({"department", "password"})
     private Employee approvedBy;
