@@ -1,0 +1,45 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/assetflow;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    database-platform: org.hibernate.dialect.H2Dialect
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:ayushga820@gmail.com}
+    password: ${MAIL_PASSWORD:changeme}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enabled: true
+            required: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:af-hackathon-secret-key-that-is-at-least-256-bits-long-for-hs256}
+    expiration-ms: 86400000
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.assetflow: DEBUG
